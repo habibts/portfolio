@@ -13,7 +13,8 @@ export type Project = {
   /** One line a recruiter can read on its own. */
   summary: string
   description: string
-  features: string[]
+  /** The one detail worth knowing about how it was built. */
+  highlight: string
   technologies: string[]
   live: string
   github: string
@@ -33,13 +34,9 @@ export const PROJECTS: Record<ProjectId, Project> = {
     name: "StudioSpace",
     summary: "Booking platform for photo, video and creative studios",
     description:
-      "People looking for a creative space can search studios, compare hourly rates and request a time. Owners list their own studios and manage them from the same account.",
-    features: [
-      "Search, category filters and sorting by price, rating or date",
-      "Hourly pricing with a security deposit worked out before you book",
-      "Listings that owners can add, edit and remove",
-      "Sign-in with email, Google or GitHub",
-    ],
+      "Search studios, compare hourly rates and request a time. Owners list and manage their own studios from the same account.",
+    highlight:
+      "The API checks each request for overlapping bookings before it accepts one.",
     technologies: [
       "Next.js",
       "React",
@@ -56,6 +53,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
     image: studioSpace,
     imageAlt:
       "StudioSpace home page with the headline Find Your Perfect Creative Space",
+    imagePosition: "0% 0%",
     tone: "#e8890c",
   },
   salonbook: {
@@ -63,13 +61,9 @@ export const PROJECTS: Record<ProjectId, Project> = {
     name: "SalonBook",
     summary: "Salon appointments, from booking to card payment",
     description:
-      "Customers browse salon services, book an appointment and pay online once it is confirmed. Admins run the other side: services, customers, appointments and payment records.",
-    features: [
-      "Separate customer and admin dashboards",
-      "Card payments through Stripe",
-      "Service management with image upload",
-      "Admin routes guarded by role on the server",
-    ],
+      "Customers book a service and pay online once it is confirmed. Admins manage services, customers, appointments and payments.",
+    highlight:
+      "The server confirms each Stripe payment and matches the amount before marking an appointment paid.",
     technologies: [
       "Next.js",
       "React",
@@ -95,12 +89,9 @@ export const PROJECTS: Record<ProjectId, Project> = {
     name: "Bazar Dor",
     summary: "Daily market prices in Bangladesh, in Bangla",
     description:
-      "Prices of rice, fish, vegetables and other essentials shift from day to day and market to market. Bazar Dor puts them in one Bangla interface, so shoppers can see what changed and where an item costs less.",
-    features: [
-      "Eight product categories, sortable by price",
-      "Lowest, highest and average price across markets",
-      "Price rises and drops shown at a glance",
-    ],
+      "Prices of rice, fish, vegetables and other essentials in one Bangla interface, so shoppers can see what changed and where an item costs less.",
+    highlight:
+      "Every item shows its lowest, highest and average price across markets.",
     technologies: [
       "Next.js",
       "React",
@@ -122,11 +113,9 @@ export const PROJECTS: Record<ProjectId, Project> = {
     name: "Dev Stack",
     summary: "Compare web technologies and assemble a stack",
     description:
-      "A front-end app for exploring frameworks, databases and tools by category, difficulty and rating, then adding the ones you like to your own stack.",
-    features: [
-      "Add or remove technologies, with duplicates caught",
-      "Loading states built with React Suspense",
-    ],
+      "Explore frameworks, databases and tools by category, difficulty and rating, then add the ones you like to your own stack.",
+    highlight:
+      "Loading states use React Suspense, and duplicate picks are caught.",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     live: "https://a05-dev-stack-opal.vercel.app/",
     github: "https://github.com/habibts/A05-DevStack",

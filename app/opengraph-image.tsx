@@ -31,10 +31,10 @@ export default async function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          width: 640,
+          width: 590,
         }}
       >
-        <div style={{ fontSize: 84, lineHeight: 1, letterSpacing: -3 }}>
+        <div style={{ fontSize: 78, lineHeight: 1, letterSpacing: -3 }}>
           Habibur Rahman
         </div>
         <div style={{ fontSize: 42, marginTop: 24 }}>Full-stack developer</div>

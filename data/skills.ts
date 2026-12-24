@@ -1,60 +1,21 @@
-import type { ProjectId } from "@/data/projects"
-
-export type Skill = {
-  name: string
-  /** Projects on this site whose code uses the skill. */
-  usedIn: ProjectId[]
-}
-
-export type SkillCategory = {
-  title: string
-  skills: Skill[]
-}
-
-const ALL: ProjectId[] = ["studiospace", "salonbook", "bazar-dor", "dev-stack"]
-const NEXT_APPS: ProjectId[] = ["studiospace", "salonbook", "bazar-dor"]
-const EXPRESS_APPS: ProjectId[] = ["studiospace", "salonbook"]
-
-export const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    title: "Languages",
-    skills: [
-      { name: "TypeScript", usedIn: ALL },
-      { name: "JavaScript", usedIn: EXPRESS_APPS },
-      { name: "Python", usedIn: [] },
-      { name: "C", usedIn: [] },
-    ],
-  },
+export const SKILL_CATEGORIES = [
   {
     title: "Front end",
-    skills: [
-      { name: "React", usedIn: ALL },
-      { name: "Next.js", usedIn: NEXT_APPS },
-      { name: "Tailwind CSS", usedIn: ALL },
-      { name: "shadcn/ui", usedIn: EXPRESS_APPS },
-      { name: "HTML", usedIn: ALL },
-      { name: "CSS", usedIn: ALL },
-    ],
+    skills: ["React", "Next.js", "Tailwind CSS", "shadcn/ui", "HTML", "CSS"],
   },
   {
     title: "Back end",
     skills: [
-      { name: "Node.js", usedIn: EXPRESS_APPS },
-      { name: "Express.js", usedIn: EXPRESS_APPS },
-      { name: "REST APIs", usedIn: NEXT_APPS },
-      { name: "Next.js Route Handlers", usedIn: NEXT_APPS },
-      { name: "Better Auth", usedIn: NEXT_APPS },
-      { name: "JWT", usedIn: EXPRESS_APPS },
-      { name: "Stripe", usedIn: ["salonbook"] },
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Next.js Route Handlers",
+      "Better Auth",
+      "JWT",
+      "Stripe",
     ],
   },
-  {
-    title: "Databases",
-    skills: [
-      { name: "MongoDB", usedIn: NEXT_APPS },
-      { name: "SQL (basic queries)", usedIn: [] },
-    ],
-  },
+  { title: "Languages", skills: ["TypeScript", "JavaScript", "Python", "C"] },
+  { title: "Databases", skills: ["MongoDB", "SQL (basic queries)"] },
+  { title: "Tools", skills: ["Git", "GitHub", "npm", "VS Code", "Postman"] },
 ]
-
-export const EVERYDAY_TOOLS = ["Git", "GitHub", "npm", "VS Code", "Postman"]

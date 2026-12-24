@@ -11,6 +11,7 @@
  *           The "dawn" gradient belongs to the hero and contact panels only.
  * Type      Anek (display) and Hanken Grotesk (text).
  * Radius    panel 1.75rem > card 1.125rem > control 0.75rem
+ * Layout    .section-grid: title left, content right, in every section.
  * Motion    --ease-out-soft everywhere; entrances 0.7s, feedback 0.2s.
  */
 @theme inline {
@@ -162,10 +163,14 @@
     @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
   }
   .section {
-    @apply py-20 sm:py-28 lg:py-32;
+    @apply py-16 sm:py-24;
+  }
+  /* Shared by every section below Projects: title left, content right. */
+  .section-grid {
+    @apply grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16;
   }
   .section-heading {
-    font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.375rem);
+    font-size: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);
   }
 
   /* Glass is reserved for layers that sit on top of moving content. */
@@ -241,10 +246,10 @@
     transform: translate3d(0, 1.5rem, 0);
   }
 }
+/* Never fades: the portrait must be visible even if the animation is late. */
 @keyframes enter-portrait {
   from {
-    opacity: 0;
-    transform: translate3d(0, 3rem, 0);
+    transform: translate3d(0, 1.5rem, 0);
   }
 }
 

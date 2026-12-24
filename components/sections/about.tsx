@@ -1,21 +1,6 @@
 import { Reveal } from "@/components/ui/reveal"
 import { SectionHeading } from "@/components/ui/section-heading"
-import { EDUCATION } from "@/data/journey"
-
-const POINTS = [
-  {
-    title: "How I work",
-    body: "I like following a feature through every layer: a clear, responsive interface in React and Next.js, then the Node.js API and the database behind it.",
-  },
-  {
-    title: "What I’m exploring",
-    body: "AI-powered solutions, and where they can be useful in the kind of applications I already build.",
-  },
-  {
-    title: "What I’m looking for",
-    body: "Real-world projects where I can apply what I know, sharpen my problem-solving and keep growing as a developer.",
-  },
-]
+import { CLUBS, EDUCATION, LANGUAGES } from "@/data/journey"
 
 export function About() {
   return (
@@ -24,29 +9,45 @@ export function About() {
       className="border-y bg-surface"
       aria-labelledby="about-heading"
     >
-      <div className="section container-page grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
-        <SectionHeading id="about-heading" title="About me" />
-        <div>
-          <Reveal>
-            <p className="font-heading text-[clamp(1.5rem,1.1rem+1.5vw,2.125rem)] leading-[1.28] font-medium tracking-[-0.012em]">
+      <div className="section section-grid container-page">
+        <SectionHeading id="about-heading" title="About" />
+        <Reveal>
+          <div className="max-w-[42rem] space-y-5 text-lg">
+            <p>
               I’m an aspiring full-stack developer and a computer science
               student at {EDUCATION.school}. I care about web applications that
               solve a real problem and stay easy to use.
             </p>
-          </Reveal>
-          <dl className="mt-10 sm:mt-14">
-            {POINTS.map((point, index) => (
-              <Reveal key={point.title} delay={index * 0.08} y={16}>
-                <div className="grid gap-1.5 border-t py-6 sm:grid-cols-[12rem_1fr] sm:gap-6">
-                  <dt className="font-heading text-lg font-semibold">
-                    {point.title}
-                  </dt>
-                  <dd className="text-muted-foreground">{point.body}</dd>
-                </div>
-              </Reveal>
-            ))}
+            <p className="text-muted-foreground">
+              I like following a feature through every layer: a clear interface
+              in React and Next.js, then the Node.js API and the database behind
+              it. I’m also exploring where AI can be useful in the kind of
+              applications I already build.
+            </p>
+            <p className="text-muted-foreground">
+              I’m looking for real-world projects where I can apply what I know
+              and keep growing as a developer.
+            </p>
+          </div>
+          <dl className="mt-10 grid gap-8 border-t pt-8 sm:grid-cols-2">
+            <div>
+              <dt className="font-semibold">Languages</dt>
+              {LANGUAGES.map(({ name, level }) => (
+                <dd key={name} className="mt-1.5 text-muted-foreground">
+                  {name}, {level}
+                </dd>
+              ))}
+            </div>
+            <div>
+              <dt className="font-semibold">Club memberships</dt>
+              {CLUBS.map((club) => (
+                <dd key={club} className="mt-1.5 text-muted-foreground">
+                  {club}
+                </dd>
+              ))}
+            </div>
           </dl>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
