@@ -1,3 +1,4 @@
+import { SkillChips } from "@/components/skill-chips"
 import { Reveal } from "@/components/ui/reveal"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { SKILL_CATEGORIES } from "@/data/skills"
@@ -20,16 +21,7 @@ export function Skills() {
               >
                 <dt className="font-semibold sm:pt-1.5">{title}</dt>
                 <dd>
-                  <ul className="flex flex-wrap gap-2">
-                    {skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-control border bg-surface px-3.5 py-1.5 text-[0.9375rem] font-medium"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
+                  <SkillChips skills={skills} />
                 </dd>
               </div>
             ))}

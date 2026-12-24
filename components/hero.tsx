@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react"
 import Image from "next/image"
-import { Download, Mail } from "lucide-react"
+import { ArrowDown, Download, Mail } from "lucide-react"
 
+import { HeroPortrait } from "@/components/hero-portrait"
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons"
 import { ButtonLink } from "@/components/ui/button-link"
 import { EDUCATION } from "@/data/journey"
@@ -55,6 +56,7 @@ export function Hero() {
             <div className="enter mt-8 flex flex-wrap gap-3" style={after(270)}>
               <ButtonLink href="#projects" size="lg">
                 See my projects
+                <ArrowDown aria-hidden="true" className="nudge" />
               </ButtonLink>
               <ButtonLink
                 href={RESUME_PATH}
@@ -103,13 +105,15 @@ export function Hero() {
             </dl>
           </div>
 
-          <Image
-            src={portrait}
-            alt="Portrait of Habibur Rahman in a dark suit and navy tie, arms folded"
-            preload
-            sizes="(max-width: 767px) 24rem, (max-width: 1216px) 44vw, 33rem"
-            className="enter-portrait -mb-1 h-auto w-full max-w-[24rem] self-end justify-self-center md:max-w-[33rem] md:pt-8"
-          />
+          <HeroPortrait className="w-full max-w-[24rem] self-end justify-self-center md:max-w-[33rem]">
+            <Image
+              src={portrait}
+              alt="Portrait of Habibur Rahman in a dark suit and navy tie, arms folded"
+              preload
+              sizes="(max-width: 767px) 24rem, (max-width: 1216px) 44vw, 33rem"
+              className="enter-portrait -mb-1 h-auto w-full md:pt-8"
+            />
+          </HeroPortrait>
         </div>
       </div>
     </section>

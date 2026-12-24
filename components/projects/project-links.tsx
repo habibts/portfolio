@@ -21,7 +21,10 @@ export function ProjectLinks({ project }: { project: Project }) {
         aria-label={`${project.name} live demo (opens in a new tab)`}
       >
         Live demo
-        <ArrowUpRight aria-hidden="true" />
+        <ArrowUpRight
+          aria-hidden="true"
+          className="transition-transform duration-300 ease-out-soft group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+        />
       </ButtonLink>
       {code.map(({ label, href }) => (
         <a

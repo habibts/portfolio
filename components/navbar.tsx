@@ -4,6 +4,7 @@ import * as React from "react"
 import { motion } from "motion/react"
 import { Menu, Moon, Sun, X } from "lucide-react"
 
+import { ScrollProgress } from "@/components/scroll-progress"
 import { useTheme } from "@/components/theme-provider"
 import { ButtonLink } from "@/components/ui/button-link"
 import {
@@ -64,6 +65,7 @@ export function Navbar() {
           scrolled ? "opacity-100" : "opacity-0"
         )}
       />
+      <ScrollProgress />
       <nav
         aria-label="Main"
         className="container-page relative flex h-full items-center justify-between gap-6"
