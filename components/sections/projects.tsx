@@ -11,7 +11,7 @@ export function Projects() {
     >
       <div className="section">
         <SectionHeading id="projects-heading" title="Projects">
-          Four web apps I have built and deployed. Each one is live, and the
+          Five web apps I have built and deployed. Each one is live, and the
           code is public.
         </SectionHeading>
 

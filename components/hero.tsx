@@ -50,8 +50,8 @@ export function Hero() {
               style={after(200)}
             >
               I build web apps with Next.js, TypeScript, Express and MongoDB. My
-              recent projects handle studio bookings, salon payments and daily
-              market prices.
+              recent projects handle doctor appointments, salon payments and
+              studio bookings.
             </p>
             <div className="enter mt-8 flex flex-wrap gap-3" style={after(270)}>
               <ButtonLink href="#projects" size="lg">

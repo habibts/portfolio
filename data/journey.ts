@@ -34,6 +34,12 @@ export const JOURNEY_STEPS: JourneyStep[] = [
     dateTime: "2026-11",
     layer: "User roles and card payments",
   },
+  {
+    project: "care-sync",
+    when: "December 2026",
+    dateTime: "2026-12",
+    layer: "An AI assistant, video visits and PDF receipts",
+  },
 ]
 
 export const EDUCATION = {

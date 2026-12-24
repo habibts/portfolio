@@ -1,11 +1,13 @@
 import type { StaticImageData } from "next/image"
 
-import bazarDor from "@/public/images/projects/bazar-dor.png"
-import devStack from "@/public/images/projects/dev-stack.png"
-import salonBook from "@/public/images/projects/salonBook.png"
-import studioSpace from "@/public/images/projects/studiospace.png"
+import bazarDor from "@/public/images/projects/bazar-dor.webp"
+import careSync from "@/public/images/projects/care-sync.webp"
+import devStack from "@/public/images/projects/dev-stack.webp"
+import salonBook from "@/public/images/projects/salonbook.webp"
+import studioSpace from "@/public/images/projects/studiospace.webp"
 
-export type ProjectId = "studiospace" | "salonbook" | "bazar-dor" | "dev-stack"
+export type ProjectId =
+  "care-sync" | "studiospace" | "salonbook" | "bazar-dor" | "dev-stack"
 
 export type Project = {
   id: ProjectId
@@ -20,15 +22,42 @@ export type Project = {
   github: string
   /** Present when the API lives in its own repository. */
   serverGithub?: string
+  /** Captured at 9:5, the shape of the card, so nothing is cropped. */
   image: StaticImageData
   imageAlt: string
-  /** object-position that hides browser chrome captured in the screenshot. */
-  imagePosition?: string
   /** Taken from the project's own interface; tints its panel. */
   tone: string
 }
 
 export const PROJECTS: Record<ProjectId, Project> = {
+  "care-sync": {
+    id: "care-sync",
+    name: "CareSync",
+    summary: "Telehealth and specialist booking platform",
+    description:
+      "Patients find a doctor, book a time and pay online. Doctors manage their schedules and prescriptions, and admins approve doctors and run the platform.",
+    highlight:
+      "An AI assistant suggests which department to see, and two patients can’t book the same time.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Stripe",
+      "Better Auth",
+      "Gemini",
+    ],
+    live: "https://care-sync-client-ruddy.vercel.app/",
+    github: "https://github.com/habibts/care-sync-client",
+    serverGithub: "https://github.com/habibts/care-sync-server",
+    image: careSync,
+    imageAlt:
+      "CareSync home page with the headline See a specialist at a time you choose, a doctor search and the next open times",
+    tone: "#0b7f8a",
+  },
   studiospace: {
     id: "studiospace",
     name: "StudioSpace",
@@ -52,8 +81,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
     serverGithub: "https://github.com/habibts/studio-space-server",
     image: studioSpace,
     imageAlt:
-      "StudioSpace home page with the headline Find Your Perfect Creative Space",
-    imagePosition: "0% 0%",
+      "StudioSpace home page with the headline Bring Your Creative Vision to Life",
     tone: "#e8890c",
   },
   salonbook: {
@@ -81,7 +109,6 @@ export const PROJECTS: Record<ProjectId, Project> = {
     image: salonBook,
     imageAlt:
       "SalonBook home page with the headline Look sharp. Feel confident.",
-    imagePosition: "50% 27%",
     tone: "#b08a4a",
   },
   "bazar-dor": {
@@ -105,7 +132,6 @@ export const PROJECTS: Record<ProjectId, Project> = {
     image: bazarDor,
     imageAlt:
       "Bazar Dor home page in Bangla with a running ticker of market prices",
-    imagePosition: "50% 100%",
     tone: "#157a35",
   },
   "dev-stack": {
@@ -122,14 +148,14 @@ export const PROJECTS: Record<ProjectId, Project> = {
     image: devStack,
     imageAlt:
       "Dev Stack home page with the headline Build Your Ideal Development Stack",
-    imagePosition: "5% 100%",
     tone: "#7a35c8",
   },
 }
 
 export const PROJECT_LIST: Project[] = [
-  PROJECTS.studiospace,
+  PROJECTS["care-sync"],
   PROJECTS.salonbook,
+  PROJECTS.studiospace,
   PROJECTS["bazar-dor"],
   PROJECTS["dev-stack"],
 ]

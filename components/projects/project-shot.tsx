@@ -20,7 +20,6 @@ export function ProjectShot({ project }: { project: Project }) {
         sizes="(max-width: 767px) 92vw, (max-width: 1152px) 55vw, 40rem"
         placeholder="blur"
         className="object-cover transition-transform duration-700 ease-out-soft group-hover/card:scale-[1.05]"
-        style={{ objectPosition: project.imagePosition ?? "50% 0%" }}
       />
       <span
         aria-hidden="true"
