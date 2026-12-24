@@ -14,9 +14,9 @@ export function About() {
         <Reveal>
           <div className="max-w-[42rem] space-y-5 text-lg">
             <p>
-              I’m an aspiring full-stack developer and a computer science
-              student at {EDUCATION.school}. I care about web applications that
-              solve a real problem and stay easy to use.
+              I’m a full-stack developer and a computer science graduate of{" "}
+              {EDUCATION.school}. I care about web applications that solve a
+              real problem and stay easy to use.
             </p>
             <p className="text-muted-foreground">
               I like following a feature through every layer: a clear interface
@@ -25,8 +25,8 @@ export function About() {
               applications I already build.
             </p>
             <p className="text-muted-foreground">
-              I’m looking for real-world projects where I can apply what I know
-              and keep growing as a developer.
+              I’m looking for a junior full-stack role, remote or in Dhaka,
+              where I can build real products with a team.
             </p>
           </div>
           <dl className="mt-10 grid gap-8 border-t pt-8 sm:grid-cols-2">
@@ -34,7 +34,7 @@ export function About() {
               <dt className="font-semibold">Languages</dt>
               {LANGUAGES.map(({ name, level }) => (
                 <dd key={name} className="mt-1.5 text-muted-foreground">
-                  {name}, {level}
+                  {level ? `${name}, ${level}` : name}
                 </dd>
               ))}
             </div>

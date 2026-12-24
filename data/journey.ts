@@ -45,7 +45,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
 export const EDUCATION = {
   school: "Daffodil International University",
   degree: "B.Sc. in Computer Science and Engineering",
-  period: "2023 – 2026",
+  period: "2023 – 2026, graduated",
   coursework: [
     "Data Structures",
     "Algorithms",
@@ -59,8 +59,8 @@ export const CLUBS = [
   "DIU Cyber Security Club",
 ]
 
-export const LANGUAGES = [
+export const LANGUAGES: { name: string; level?: string }[] = [
   { name: "Bangla", level: "Native" },
-  { name: "English", level: "B1" },
+  { name: "English" },
   { name: "Hindi", level: "Conversational" },
 ]

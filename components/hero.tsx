@@ -6,7 +6,7 @@ import { HeroPortrait } from "@/components/hero-portrait"
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/brand-icons"
 import { ButtonLink } from "@/components/ui/button-link"
 import { EDUCATION } from "@/data/journey"
-import { RESUME_PATH } from "@/data/site"
+import { OPEN_TO, RESUME_PATH } from "@/data/site"
 import {
   EMAIL_CONTACT_LINK,
   GITHUB_PROFILE_URL,
@@ -53,6 +53,10 @@ export function Hero() {
               recent projects handle doctor appointments, salon payments and
               studio bookings.
             </p>
+            <p className="enter mt-4 max-w-[33rem] text-lg" style={after(235)}>
+              <span className="text-foreground/80">Open to: </span>
+              <span className="font-semibold">{OPEN_TO}</span>
+            </p>
             <div className="enter mt-8 flex flex-wrap gap-3" style={after(270)}>
               <ButtonLink href="#projects" size="lg">
                 See my projects
@@ -97,7 +101,7 @@ export function Hero() {
                 <dd className="mt-1 font-semibold">Dhaka, Bangladesh</dd>
               </div>
               <div>
-                <dt className="text-foreground/75">Studying</dt>
+                <dt className="text-foreground/75">Graduated</dt>
                 <dd className="mt-1 font-semibold">
                   {EDUCATION.degree}, {EDUCATION.school}
                 </dd>

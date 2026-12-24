@@ -66,7 +66,7 @@ const personJsonLd = {
   jobTitle: "Full-Stack Developer",
   url: SITE_URL,
   sameAs: [GITHUB_PROFILE_URL, LINKEDIN_PROFILE_URL],
-  affiliation: { "@type": "CollegeOrUniversity", name: EDUCATION.school },
+  alumniOf: { "@type": "CollegeOrUniversity", name: EDUCATION.school },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dhaka",

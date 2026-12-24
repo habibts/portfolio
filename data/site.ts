@@ -1,7 +1,9 @@
 export const SITE_URL = "https://habib-me.vercel.app"
 export const SITE_TITLE = "Habibur Rahman | Full-Stack Developer"
 export const SITE_DESCRIPTION =
-  "Habibur Rahman is a full-stack developer and CSE student in Dhaka, Bangladesh, building web apps with Next.js, TypeScript, Express and MongoDB."
+  "Habibur Rahman is a full-stack developer and computer science graduate in Dhaka, Bangladesh, building web apps with Next.js, TypeScript, Express and MongoDB."
+
+export const OPEN_TO = "junior full-stack roles, remote or in Dhaka"
 
 export const RESUME_PATH = "/Habibur_Rahman_Resume.pdf"
 
