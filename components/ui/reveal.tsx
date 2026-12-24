@@ -1,9 +1,9 @@
 "use client"
 
 import { type ReactNode } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 
-import { cn } from "@/lib/utils"
+const EASE = [0.22, 1, 0.36, 1] as const
 
 type RevealProps = {
   children: ReactNode
@@ -12,26 +12,21 @@ type RevealProps = {
   y?: number
 }
 
-/** A shared, reduced-motion-aware reveal for content that enters the viewport. */
+/** Fades and lifts content once as it scrolls into view. */
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 22,
+  y = 24,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion() ?? false
-
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y }}
+      data-reveal
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{
-        duration: reduceMotion ? 0 : 0.62,
-        delay: reduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={cn(className)}
+      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      transition={{ duration: 0.7, delay, ease: EASE }}
+      className={className}
     >
       {children}
     </motion.div>
